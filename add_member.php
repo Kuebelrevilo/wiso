@@ -2,7 +2,7 @@
 
 include 'credentials.php';
 
-$url = "https://api.meinverein.de/protected/mv365/clubs/".$clubId."/members";
+$url = "https://api.meinverein.de/protected/mv365/clubs/" . $clubId . "/members";
 
 
 $data = [
