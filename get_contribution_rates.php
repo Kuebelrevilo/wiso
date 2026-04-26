@@ -1,0 +1,39 @@
+<?php
+
+include 'credentials.php';
+
+$url = "https://api.meinverein.de/protected/mv365/club/" . $clubId . "/contribution/rates";
+
+
+$data = [];
+
+
+$ch = curl_init($url);
+
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "GET",
+    CURLOPT_POSTFIELDS => json_encode($data),
+    CURLOPT_HTTPHEADER => [
+        "Authorization: Bearer $token",
+        "Content-Type: application/json",
+        "Accept: application/json"
+    ],
+]);
+
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+if (curl_error($ch)) {
+    echo "cURL Fehler: " . curl_error($ch);
+} else {
+    echo "HTTP Status: " . $httpCode . "\n";
+
+    echo "<pre>";
+    print_r(json_decode($response, true));
+    echo "</pre>";
+}
+
+curl_close($ch);
+
+
